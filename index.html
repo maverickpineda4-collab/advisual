@@ -640,9 +640,14 @@
 
                     <!-- ══ EVENTO SALÓN LOOK (categoría "eventos") ══
                          Cobertura de la feria Salón Look Santiago 2023 para Nail Factory Chile.
-                         Original 1080p (99 MB) recomprimido a 720p web (27 MB).
-                         Se abre en el visor modal, igual que la boda -->
-                    <article class="proyecto" data-categoria="eventos" data-video="video/salon-look.mp4" data-titulo="Salón Look 2023 — Nail Factory" tabindex="0" role="button" data-aos="zoom-in" data-aos-delay="250">
+                         PRUEBA: el preview (hover) sigue siendo el MP4 local (data-video),
+                         pero el reproductor completo usa YouTube embebido (data-youtube)
+                         para mostrar la máxima calidad disponible del original.
+                         Dominio youtube-nocookie.com = menos cookies de seguimiento.
+                         autoplay=1 arranca solo, rel=0 oculta videos sugeridos de otros canales,
+                         modestbranding=1 reduce el logo de YouTube, playsinline=1 evita
+                         pantalla completa forzada en iPhone -->
+                    <article class="proyecto" data-categoria="eventos" data-video="video/salon-look.mp4" data-youtube="https://www.youtube-nocookie.com/embed/sNx1_LF6kLQ?autoplay=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1" data-titulo="Salón Look 2023 — Nail Factory" tabindex="0" role="button" data-aos="zoom-in" data-aos-delay="250">
                         <div class="proyecto__miniatura">
                             <img src="assets/img/salon-look.jpg" alt="Stand de Nail Factory en la feria Salón Look Santiago 2023" loading="lazy">
                             <span class="proyecto__play">▶</span>

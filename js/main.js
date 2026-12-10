@@ -230,12 +230,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Función ABRIR: recibe la tarjeta clickeada y muestra su video
     const abrirVisor = (tarjeta) => {
-        visorVideo.src = tarjeta.dataset.video;           // Cargamos el video recién ahora (ahorro de datos)
         visorTitulo.textContent = tarjeta.dataset.titulo; // Título debajo del video
         visor.classList.add("abierto");                   // El CSS lo hace visible con transición
         visor.setAttribute("aria-hidden", "false");       // Avisamos a lectores de pantalla
         document.body.style.overflow = "hidden";          // Bloqueamos el scroll de la página de fondo
-        visorVideo.play().catch(() => {});                // Reproduce; si el navegador lo bloquea, no pasa nada
+
+        if (tarjeta.dataset.youtube) {
+            // Tarjeta con video alojado en YouTube: creamos un iframe embebido
+            // DENTRO del mismo modal (el usuario nunca sale de la página)
+            visorVideo.style.display = "none";            // Ocultamos el <video> local
+            const iframe = document.createElement("iframe");
+            iframe.className = "visor__iframe";
+            iframe.src = tarjeta.dataset.youtube;         // URL de youtube-nocookie.com
+            iframe.title = tarjeta.dataset.titulo;        // Accesibilidad
+            iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+            iframe.allowFullscreen = true;                // El usuario puede ampliar a pantalla completa
+            iframe.setAttribute("frameborder", "0");
+            visorVideo.insertAdjacentElement("afterend", iframe);
+        } else {
+            visorVideo.src = tarjeta.dataset.video;           // Cargamos el video recién ahora (ahorro de datos)
+            visorVideo.play().catch(() => {});                // Reproduce; si el navegador lo bloquea, no pasa nada
+        }
     };
 
     // Función CERRAR: detiene el video y restaura la página
@@ -243,6 +258,9 @@ document.addEventListener("DOMContentLoaded", () => {
         visorVideo.pause();
         visorVideo.removeAttribute("src"); // Liberamos la memoria del video
         visorVideo.load();                 // Reseteamos el reproductor
+        visorVideo.style.display = "";     // Por si se ocultó al mostrar un iframe de YouTube
+        const iframe = visor.querySelector(".visor__iframe");
+        if (iframe) iframe.remove();       // Quitar el iframe DETIENE YouTube y libera memoria
         visor.classList.remove("abierto");
         visor.setAttribute("aria-hidden", "true");
         document.body.style.overflow = ""; // Devolvemos el scroll a la página

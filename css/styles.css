@@ -808,6 +808,19 @@ img, video { max-width: 100%; display: block; } /* Multimedia nunca se sale de s
     display: block;
 }
 
+/* Iframe de YouTube embebido (tarjetas con data-youtube, p. ej. Salón Look).
+   Fijamos proporción 16:9 porque el iframe no "sabe" el tamaño del video remoto;
+   el ancho se calcula para que el alto nunca supere el 82% de la pantalla */
+.visor__iframe {
+    width: min(92vw, calc(82vh * 16 / 9));
+    aspect-ratio: 16 / 9;
+    max-height: 82vh;
+    border-radius: 16px;
+    border: 1px solid var(--borde);
+    background: #000;                  /* Fondo negro mientras YouTube carga */
+    display: block;
+}
+
 .visor__cerrar {
     position: absolute;
     top: -48px; right: 0;              /* Flota justo encima de la esquina del video */
