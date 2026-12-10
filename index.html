@@ -601,12 +601,13 @@
                 <div class="portafolio__grid">
 
                     <!-- ══ PROYECTO 1 · REEL REAL (categoría "reels") ══
-                         data-video: ruta del video que se abre en el visor (modal).
-                         Vive en public/video/ para servirse tal cual, sin pasar
-                         por el procesador de archivos de Vite.
+                         data-video: preview local del hover (MP4 liviano).
+                         data-youtube: reproductor completo = YouTube Short embebido
+                         (misma URL nocookie que el resto). data-ratio="9/16" le avisa
+                         al modal que este iframe es VERTICAL (Short), no 16:9.
                          tabindex="0" + role="button": también se abre con teclado
                          (Enter o Espacio) — accesibilidad. -->
-                    <article class="proyecto" data-categoria="reels" data-video="video/reel-pestanas.mp4" data-titulo="Reel — Lashista · Cinemática" tabindex="0" role="button" data-aos="zoom-in">
+                    <article class="proyecto" data-categoria="reels" data-video="video/reel-pestanas.mp4" data-youtube="https://www.youtube-nocookie.com/embed/duRbSEngMok?autoplay=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1" data-ratio="9/16" data-titulo="Reel — Lashista · Cinemática" tabindex="0" role="button" data-aos="zoom-in">
                         <!-- Miniatura real: fotograma del propio video (vertical 9:16,
                              recortada por CSS para llenar la tarjeta 16:9) -->
                         <div class="proyecto__miniatura">

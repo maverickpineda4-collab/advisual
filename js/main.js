@@ -241,6 +241,8 @@ document.addEventListener("DOMContentLoaded", () => {
             visorVideo.style.display = "none";            // Ocultamos el <video> local
             const iframe = document.createElement("iframe");
             iframe.className = "visor__iframe";
+            // Shorts verticales (9:16): la clase CSS invierte la proporción del reproductor
+            if (tarjeta.dataset.ratio === "9/16") iframe.classList.add("visor__iframe--vertical");
             iframe.src = tarjeta.dataset.youtube;         // URL de youtube-nocookie.com
             iframe.title = tarjeta.dataset.titulo;        // Accesibilidad
             iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";

@@ -821,6 +821,13 @@ img, video { max-width: 100%; display: block; } /* Multimedia nunca se sale de s
     display: block;
 }
 
+/* Variante VERTICAL 9:16 para YouTube Shorts embebidos (tarjetas con data-ratio="9/16").
+   Misma lógica que .visor__iframe pero con la proporción invertida: el alto manda */
+.visor__iframe--vertical {
+    width: min(92vw, calc(82vh * 9 / 16));
+    aspect-ratio: 9 / 16;
+}
+
 .visor__cerrar {
     position: absolute;
     top: -48px; right: 0;              /* Flota justo encima de la esquina del video */
