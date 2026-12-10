@@ -268,8 +268,9 @@ document.addEventListener("DOMContentLoaded", () => {
         document.body.style.overflow = ""; // Devolvemos el scroll a la página
     };
 
-    // Clic en cualquier tarjeta del portafolio que tenga data-video → abrir
-    document.querySelectorAll(".proyecto[data-video]").forEach((tarjeta) => {
+    // Clic en cualquier tarjeta del portafolio: las de video local (data-video)
+    // y las que solo tienen YouTube embebido (data-youtube) → abrir el visor
+    document.querySelectorAll(".proyecto[data-video], .proyecto[data-youtube]").forEach((tarjeta) => {
         tarjeta.addEventListener("click", () => abrirVisor(tarjeta));
         // Accesibilidad: Enter o Espacio también abren (la tarjeta tiene tabindex="0")
         tarjeta.addEventListener("keydown", (evento) => {
